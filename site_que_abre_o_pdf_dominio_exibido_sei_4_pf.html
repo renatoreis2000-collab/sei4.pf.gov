@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>sei4.pf.gov — Documento</title>
+  <meta name="description" content="Página que exibe imediatamente o PDF informado, com o domínio 'sei4.pf.gov' destacado." />
+  <style>
+    :root{
+      --bg:#0b1020; --panel:#0f1733; --text:#eaf1ff; --muted:#9fb1d6; --accent:#4da3ff;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; color:var(--text); background:var(--bg)}
+    .topbar{position:fixed; inset:0 auto auto 0; right:0; height:60px; display:flex; align-items:center; gap:12px; padding:0 16px; background:linear-gradient(180deg,#0f1733cc,#0f173380); backdrop-filter: blur(6px); border-bottom:1px solid #ffffff22; z-index:10}
+    .badge{display:inline-flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.3px}
+    .dot{width:10px; height:10px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px #4da3ff22}
+    .domain{font-variant-ligatures: no-common-ligatures;}
+    .hint{margin-left:auto; font-size:12px; color:var(--muted)}
+    .viewer{position:fixed; inset:60px 0 0 0; background:#0a0f22}
+    .viewer iframe{border:0; width:100%; height:100%; display:block}
+    .fallback{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:24px; text-align:center}
+    .fallback a{color:var(--accent); font-weight:700}
+  </style>
+</head>
+<body>
+  <header class="topbar" aria-label="Barra superior">
+    <div class="badge" aria-label="Domínio exibido">
+      <span class="dot" aria-hidden="true"></span>
+      <span class="domain">sei4.pf.gov</span>
+    </div>
+    <div class="hint">O documento abre automaticamente abaixo.</div>
+  </header>
+
+  <main class="viewer" aria-label="Visualizador de documento">
+    <!-- Coloque o PDF na mesma pasta deste arquivo e mantenha o mesmo nome abaixo -->
+    <iframe src="./GUIA%20DE%20TRAFEGO%20141814314.pdf" title="GUIA DE TRAFEGO 141814314"></iframe>
+    <div class="fallback">
+      <p>Se o PDF não abrir automaticamente, <a href="./GUIA%20DE%20TRAFEGO%20141814314.pdf" target="_blank" rel="noopener">clique aqui para abrir o arquivo</a>.</p>
+    </div>
+  </main>
+
+  <script>
+    // Tentativa opcional de abrir o PDF em nova aba (caso políticas permitam). Alguns navegadores podem bloquear pop-ups.
+    window.addEventListener('load', () => {
+      const pdfUrl = './GUIA%20DE%20TRAFEGO%20141814314.pdf';
+      // Desative a linha abaixo se não quiser tentar abrir em nova aba.
+      // window.open(pdfUrl, '_blank', 'noopener');
+    });
+  </script>
+</body>
+</html>
